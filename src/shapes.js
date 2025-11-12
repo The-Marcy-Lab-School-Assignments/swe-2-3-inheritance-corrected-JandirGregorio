@@ -1,7 +1,7 @@
 /* eslint-disable max-classes-per-file */
 
 class Shape {
-
+  
 }
 
 class Circle {
