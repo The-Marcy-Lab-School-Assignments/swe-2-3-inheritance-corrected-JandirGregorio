@@ -16,7 +16,7 @@ In your own words, define what **inheritance** is in object-oriented programming
 
 ## Response 1
 
-In object-oriented programming, **inheritance** refers to when a **Subclass** can use properties and methods from a **Superclass** class (main class). This can be benecial as programmers can reuse methods and properties from a **Superclass** without needing to declare them in the **Subclass**. It prevents repetition and improves code organization. Without **inheritance**, programmers would have to create methods that do the same thing over and over.
+In object-oriented programming, **inheritance** refers to when a **Subclass** (child class) inherits properties and methods from a **Superclass** class (parent class). This can be beneficial as programmers can reuse methods and properties from a **Superclass** without needing to declare them in the **Subclass**. It prevents repetition and improves code organization. Without **inheritance**, programmers would have to create methods that do the same thing over and over.
 
 ## Prompt 2
 
@@ -48,11 +48,11 @@ Explain what happens when `rex.eat()` is invoked. In your answer, describe the r
 
 ## Response 2
 
-When `rex.eat()` is called, **JavaScript** checks if the method `eat()` exists in `Puppy.prototype`. Since `class Puppy` doesn't have that method, it checks for **inheretance**, following the **subclasses**' prototypes up the **prototype chain** until it finds that `eat()` is defined in `Animal.prototype`.
+When `rex.eat()` is called, **JavaScript** checks if the method `eat()` exists in the `rex` instance, then in `Puppy.prototype`. Since `Puppy` doesn't have that method, it checks for **inheretance**, following the **subclasses**' prototypes up the **prototype chain** until it finds that `eat()` is defined in `Animal.prototype`.
 
 This relationship is shown below:
 
-`rex.eat()` -> `Puppy.prototype` -> `Dog.prototype` -> `Animal.prototype`.
+`rex` -> `Puppy.prototype` -> `Dog.prototype` -> `Animal.prototype` -> `Object.prototype` -> `null`.
 
 ## Prompt 3
 
@@ -87,4 +87,4 @@ Complete the `Manager` class by filling in the `constructor` and `getDetails` me
 
 ## Response 3
 
-We need to use `super` to call the `Employee`'s constructor. It will then initialize `this.name` and `this.salary` in the `Employee` class. The same happens when you call `super.getDetails()`. `super` refers to the current **Subclass**' parent class (**Superclass**). If `super` wasn't used in the the `Manager` constructor, and instead we manually initialized `this.name = name` and `this.salary = salary`, then when we create an instance of `Manager`, `this` will refer to `Manager` alone and not `Employee`, leading to a **ReferenceError**. If `super` wasn't used in `getDetails`, we would have to implement all the logic that was used in the `Employee` class.
+We need to use `super(name, salary)` to call the `Employee`'s constructor. It will then initialize `this.name` and `this.salary` in the parent class. The same happens when you call `super.getDetails()`. It allows the **Subclass** to reuse **Superclass**' method logic. If `super()` wasn't used in the `Manager`, then a **ReferenceError** would occur because `this` can't be initialized until the parent constructor is called. If `super` wasn't used in `getDetails()`, we would have to implement all the logic that was used in the `Employee` class.

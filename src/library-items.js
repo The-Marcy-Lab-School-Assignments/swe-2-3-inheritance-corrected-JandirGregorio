@@ -1,10 +1,10 @@
 /* eslint-disable max-classes-per-file */
 
 class LibraryItem {
-  isCheckedOut = false;
   constructor(title, year){
     this.title = title;
     this.year = year;
+    this.isCheckedOut = false;
   }
 
   checkOut() {
